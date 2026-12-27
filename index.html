@@ -424,6 +424,137 @@
 
     .cell.hl.won::after { color: #8a2921; }
 
+    .cell.picked {
+      background: var(--gold-bright);
+      border-color: var(--gold-dark);
+      color: #1c2c35;
+      box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--gold-dark);
+      z-index: 2;
+    }
+
+    .cell.picked::after {
+      content: "✓";
+      position: absolute;
+      top: 1px;
+      right: 3px;
+      font-size: 0.65rem;
+      font-weight: 800;
+      color: #7c5607;
+    }
+
+    /* === BARRA FLOTANTE DE RESERVA MÚLTIPLE === */
+    body.has-selection {
+      padding-bottom: 155px;
+    }
+
+    .selection-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 50;
+      padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px));
+      pointer-events: none;
+      display: none;
+    }
+
+    .selection-bar.show {
+      display: block;
+    }
+
+    .selection-bar-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      background: #fffdf7;
+      border: 2.5px solid var(--gold-dark);
+      border-radius: 18px;
+      padding: 12px 14px;
+      box-shadow: 0 12px 32px rgba(25, 56, 71, 0.28);
+      pointer-events: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .selection-bar-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 12px;
+    }
+
+    .selection-summary {
+      margin: 0;
+      font-family: 'Fredoka', 'Nunito', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--teal);
+    }
+
+    .selection-summary span {
+      color: var(--ok-ink);
+    }
+
+    .selection-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .selection-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      max-height: 74px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .sel-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      border: 1.5px solid var(--gold-dark);
+      background: var(--gold-soft);
+      color: #1c2c35;
+      font-family: 'Fredoka', 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.12s;
+    }
+
+    .sel-chip:hover {
+      background: var(--coral-soft);
+      border-color: var(--coral);
+      color: var(--coral-dark);
+    }
+
+    .sel-chip-x {
+      font-size: 0.9rem;
+      line-height: 1;
+      opacity: 0.75;
+    }
+
+    @media (max-width: 580px) {
+      body.has-selection {
+        padding-bottom: 185px;
+      }
+      .selection-bar-inner {
+        padding: 11px 12px;
+      }
+      .selection-actions {
+        width: 100%;
+      }
+      .selection-actions .btn-wa {
+        flex: 1;
+      }
+    }
+
     /* === DETALLE DE SELECCIÓN === */
     .detail-box {
       display: none;
@@ -823,8 +954,8 @@
       <div class="card">
         <div class="card-header">
           <div>
-            <h2 class="card-title">Elige tu número (1 al 200)</h2>
-            <p class="card-sub">Toca cualquier número para ver si está disponible o a quién pertenece.</p>
+            <h2 class="card-title">Elige tus números (1 al 200)</h2>
+            <p class="card-sub">Toca uno o varios números disponibles para armar tu selección y pedirlos juntos por WhatsApp. Toca un número comprado para ver a quién pertenece.</p>
           </div>
           <span class="section-ribbon">Solo lectura en vivo</span>
         </div>
@@ -949,6 +1080,20 @@
     </footer>
   </div>
 
+  <!-- Barra flotante de selección múltiple para WhatsApp -->
+  <div id="selectionBar" class="selection-bar" aria-live="polite">
+    <div class="selection-bar-inner">
+      <div class="selection-bar-top">
+        <p class="selection-summary" id="selectionSummary">0 números seleccionados</p>
+        <div class="selection-actions">
+          <button type="button" class="btn btn-outline btn-sm" id="btnClearSelection">Limpiar</button>
+          <a class="btn btn-wa btn-sm" id="btnSendSelectionWa" href="#" target="_blank" rel="noopener noreferrer">Pedir por WhatsApp</a>
+        </div>
+      </div>
+      <div class="selection-chips" id="selectionChips"></div>
+    </div>
+  </div>
+
   <script>
     (function () {
       'use strict';
@@ -1068,6 +1213,8 @@ const PRIZE_META = {
 };
 
 
+      const PRECIO_NUMERO = 1000;
+
       const state = {
         numeros: [],
         premios: [],
@@ -1077,8 +1224,13 @@ const PRIZE_META = {
         filter: 'todos',
         selectedNum: null,
         highlightKey: null,
+        selectedFreeNums: [],
         loaded: false
       };
+
+      function formatCLP(valor) {
+        return '$' + Number(valor || 0).toLocaleString('es-CL');
+      }
 
       function normalizar(texto) {
         return String(texto || '')
@@ -1225,7 +1377,14 @@ const PRIZE_META = {
             'Actualizado: ' + data.actualizado + ' · Solo lectura';
         }
 
+        // Quitar de la selección cualquier número que ya haya sido comprado al actualizar
+        state.selectedFreeNums = state.selectedFreeNums.filter(function (n) {
+          const it = state.numeros[n - 1];
+          return it && !it.comprador;
+        });
+
         renderDetail();
+        renderSelectionBar();
         renderGrid();
         renderBuyers();
         renderPrizes();
@@ -1266,22 +1425,29 @@ const PRIZE_META = {
           }
 
           const key = vendido ? normalizar(item.comprador) : '';
+          const elegido = !vendido && state.selectedFreeNums.indexOf(item.numero) !== -1;
           const destacado =
-            item.numero === state.selectedNum ||
-            (state.highlightKey && key === state.highlightKey);
+            vendido && (
+              item.numero === state.selectedNum ||
+              (state.highlightKey && key === state.highlightKey)
+            );
 
           let cls = 'cell';
           if (ganado) cls += ' won';
           else if (vendido) cls += ' sold';
-          if (destacado) cls += ' hl';
+          if (elegido) cls += ' picked';
+          else if (destacado) cls += ' hl';
 
           const titulo = ganado
             ? 'N° ' + item.numero + ' — Ganó Premio ' + premio.orden + ' (' + item.comprador + ')'
             : vendido
               ? 'N° ' + item.numero + ' — ' + item.comprador
-              : 'N° ' + item.numero + ' — Disponible';
+              : elegido
+                ? 'N° ' + item.numero + ' — Seleccionado para reservar (toca para quitar)'
+                : 'N° ' + item.numero + ' — Disponible (toca para seleccionar)';
 
-          html += '<button type="button" class="' + cls + '" data-num="' + item.numero + '" title="' +
+          html += '<button type="button" class="' + cls + '" data-num="' + item.numero +
+            '" aria-pressed="' + (elegido ? 'true' : 'false') + '" title="' +
             escapeHtml(titulo) + '">' + item.numero + '</button>';
           visibles++;
         }
@@ -1326,20 +1492,8 @@ const PRIZE_META = {
         const premio = state.winnerByNum[item.numero];
 
         if (!item.comprador) {
-          const msg = encodeURIComponent(
-            'Hola! Quiero comprar el número ' + item.numero + ' de la Rifa para Milo.'
-          );
-          const waUrl = 'https://wa.me/' + WHATSAPP_NUMERO + '?text=' + msg;
-          box.className = 'detail-box show free';
-          box.innerHTML =
-            '<div>' +
-              '<p class="detail-title">Número #' + item.numero + ' — Disponible</p>' +
-              '<p class="detail-sub">Valor: $1.000. Escribe por WhatsApp para reservarlo.</p>' +
-            '</div>' +
-            '<div style="display:flex; gap:8px; flex-wrap:wrap;">' +
-              '<a class="btn btn-wa btn-sm" href="' + waUrl + '" target="_blank" rel="noopener noreferrer">Pedir por WhatsApp</a>' +
-              '<button type="button" class="btn btn-outline btn-sm" data-action="clear">Cerrar</button>' +
-            '</div>';
+          box.className = 'detail-box';
+          box.innerHTML = '';
         } else {
           const key = normalizar(item.comprador);
           const buyer = state.buyersMap[key];
@@ -1361,6 +1515,58 @@ const PRIZE_META = {
             '</div>' +
             '<button type="button" class="btn btn-outline btn-sm" data-action="clear">Cerrar</button>';
         }
+      }
+
+      function renderSelectionBar() {
+        const bar = document.getElementById('selectionBar');
+        const summary = document.getElementById('selectionSummary');
+        const chipsBox = document.getElementById('selectionChips');
+        const waBtn = document.getElementById('btnSendSelectionWa');
+
+        const nums = state.selectedFreeNums.slice().sort(function (a, b) { return a - b; });
+        const count = nums.length;
+
+        if (!count) {
+          bar.classList.remove('show');
+          document.body.classList.remove('has-selection');
+          chipsBox.innerHTML = '';
+          return;
+        }
+
+        const total = count * PRECIO_NUMERO;
+        const listaTexto = nums.map(function (n) { return '#' + n; }).join(', ');
+        const msgTexto = count === 1
+          ? 'Hola! Quiero reservar el número ' + listaTexto + ' de la Rifa para Milo (' + formatCLP(total) + ').'
+          : 'Hola! Quiero reservar ' + count + ' números de la Rifa para Milo: ' + listaTexto + ' (Total: ' + formatCLP(total) + ').';
+
+        summary.innerHTML =
+          count + (count === 1 ? ' número seleccionado' : ' números seleccionados') +
+          ' · <span>Total: ' + formatCLP(total) + '</span>';
+
+        waBtn.href = 'https://wa.me/' + WHATSAPP_NUMERO + '?text=' + encodeURIComponent(msgTexto);
+        waBtn.textContent = count === 1
+          ? 'Pedir #'+ nums[0] +' por WhatsApp'
+          : 'Pedir los ' + count + ' por WhatsApp';
+
+        chipsBox.innerHTML = nums.map(function (n) {
+          return '<button type="button" class="sel-chip" data-remove-free="' + n +
+            '" title="Quitar número #' + n + '">#' + n + ' <span class="sel-chip-x" aria-hidden="true">×</span></button>';
+        }).join('');
+
+        bar.classList.add('show');
+        document.body.classList.add('has-selection');
+      }
+
+      function toggleFreeNumber(num) {
+        const idx = state.selectedFreeNums.indexOf(num);
+        if (idx === -1) {
+          state.selectedFreeNums.push(num);
+          state.selectedFreeNums.sort(function (a, b) { return a - b; });
+        } else {
+          state.selectedFreeNums.splice(idx, 1);
+        }
+        renderSelectionBar();
+        renderGrid();
       }
 
       function renderBuyers() {
@@ -1459,9 +1665,32 @@ const PRIZE_META = {
         if (!btn) return;
         const num = Number(btn.dataset.num);
         const item = state.numeros[num - 1];
-        state.selectedNum = num;
-        state.highlightKey = (item && item.comprador) ? normalizar(item.comprador) : null;
-        renderDetail();
+        if (!item) return;
+
+        if (!item.comprador) {
+          // Número disponible: agregar o quitar de la selección múltiple
+          state.selectedNum = null;
+          state.highlightKey = null;
+          renderDetail();
+          toggleFreeNumber(num);
+        } else {
+          // Número comprado o ganador: mostrar a quién pertenece sin perder la selección de reserva
+          state.selectedNum = num;
+          state.highlightKey = normalizar(item.comprador);
+          renderDetail();
+          renderGrid();
+        }
+      });
+
+      document.getElementById('selectionChips').addEventListener('click', function (e) {
+        const chip = e.target.closest('[data-remove-free]');
+        if (!chip) return;
+        toggleFreeNumber(Number(chip.dataset.removeFree));
+      });
+
+      document.getElementById('btnClearSelection').addEventListener('click', function () {
+        state.selectedFreeNums = [];
+        renderSelectionBar();
         renderGrid();
       });
 
