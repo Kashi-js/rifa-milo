@@ -1,0 +1,1510 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rifa para Milo — Números y Premios</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+
+    :root {
+      --cream: #faf2e2;
+      --cream-soft: #fdf9f0;
+      --card: #fffdf7;
+      --ink: #223b49;
+      --muted: #657680;
+      --teal: #234b5e;
+      --teal-dark: #193847;
+      --teal-soft: #e6eff3;
+      --coral: #dc675e;
+      --coral-dark: #b64740;
+      --coral-soft: #fceae8;
+      --gold: #e4b855;
+      --gold-bright: #f2cf78;
+      --gold-dark: #a97a19;
+      --gold-soft: #fbf0cf;
+      --ok-bg: #e8f5ec;
+      --ok-border: #b3d8bf;
+      --ok-ink: #1e5b3e;
+      --line: #e4cfa0;
+      --line-soft: #eadec5;
+      --shadow: 0 10px 26px rgba(35, 75, 94, 0.08);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Nunito', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--cream);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cg fill='%23b5935f' opacity='0.11'%3E%3Cg transform='translate(18,22) rotate(-18)'%3E%3Ccircle cx='5' cy='7' r='2.3'/%3E%3Ccircle cx='10' cy='3' r='2.3'/%3E%3Ccircle cx='15' cy='4' r='2.2'/%3E%3Ccircle cx='19' cy='8.5' r='2.1'/%3E%3Cpath d='M12 9.5c-3.3 0-6 2.3-6 5 0 2 1.4 3.2 3.4 3.2 1.1 0 1.8-.4 2.6-.4s1.5.4 2.6.4c2 0 3.4-1.2 3.4-3.2 0-2.7-2.7-5-6-5z'/%3E%3C/g%3E%3Cg transform='translate(120,108) rotate(22)'%3E%3Ccircle cx='5' cy='7' r='2.3'/%3E%3Ccircle cx='10' cy='3' r='2.3'/%3E%3Ccircle cx='15' cy='4' r='2.2'/%3E%3Ccircle cx='19' cy='8.5' r='2.1'/%3E%3Cpath d='M12 9.5c-3.3 0-6 2.3-6 5 0 2 1.4 3.2 3.4 3.2 1.1 0 1.8-.4 2.6-.4s1.5.4 2.6.4c2 0 3.4-1.2 3.4-3.2 0-2.7-2.7-5-6-5z'/%3E%3C/g%3E%3Cg transform='translate(105,30) rotate(14)' fill='none' stroke='%23b5935f' stroke-width='2'%3E%3Cpath d='M6 8c-3-3-7 2-3 5-4 3 0 8 3 5h16c3 3 7-2 3-5 4-3 0-8-3-5H6z'/%3E%3C/g%3E%3C/g%3E%3Cpath d='M42 132c-2-2.6-6.2-2.6-8.2 0-1.6 2.2-1.2 5.4 1.2 7.6l7 6.4 7-6.4c2.4-2.2 2.8-5.4 1.2-7.6-2-2.6-6.2-2.6-8.2 0z' fill='%23d45c54' opacity='0.08'/%3E%3Cpath d='M152 62c-1.4-1.8-4.4-1.8-5.8 0-1.2 1.6-.9 3.8.8 5.4l5 4.5 5-4.5c1.7-1.6 2-3.8.8-5.4-1.4-1.8-4.4-1.8-5.8 0z' fill='%23d45c54' opacity='0.08'/%3E%3C/svg%3E");
+      color: var(--ink);
+      line-height: 1.45;
+      padding: 18px 12px 46px;
+      min-height: 100vh;
+    }
+
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    /* === ENCABEZADO ESTILO AFICHE DE MILO === */
+    .poster-hero {
+      text-align: center;
+      padding: 14px 12px 16px;
+      position: relative;
+      margin-bottom: 14px;
+    }
+
+    .ribbon-title-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      max-width: 100%;
+    }
+
+    .ribbon-tail {
+      width: 42px;
+      height: 54px;
+      background: #c8a247;
+      border: 2px solid #8a6418;
+      position: relative;
+      margin-top: 16px;
+      flex-shrink: 0;
+      box-shadow: 0 5px 10px rgba(35, 75, 94, 0.14);
+    }
+
+    .ribbon-tail.left {
+      margin-right: -18px;
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 26% 50%);
+      transform: rotate(-7deg);
+      z-index: 1;
+    }
+
+    .ribbon-tail.right {
+      margin-left: -18px;
+      clip-path: polygon(0 0, 100% 0, 74% 50%, 100% 100%, 0 100%);
+      transform: rotate(7deg);
+      z-index: 1;
+    }
+
+    .ribbon-banner {
+      position: relative;
+      z-index: 2;
+      background: linear-gradient(180deg, #e5796e 0%, var(--coral) 100%);
+      border: 3px solid #963b34;
+      border-radius: 14px;
+      padding: 10px 26px;
+      box-shadow: 0 8px 0 #b89444, 0 14px 24px rgba(150, 59, 52, 0.22);
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .ribbon-banner h1 {
+      margin: 0;
+      font-family: 'Fredoka', 'Nunito', "Trebuchet MS", sans-serif;
+      font-size: clamp(1.55rem, 5vw, 2.55rem);
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: #fff3c7;
+      text-shadow:
+        -1.5px -1.5px 0 #822c26,
+         1.5px -1.5px 0 #822c26,
+        -1.5px  1.5px 0 #822c26,
+         1.5px  1.5px 0 #822c26,
+         0 3px 0 rgba(130, 44, 38, 0.65);
+      line-height: 1.08;
+    }
+
+    .ribbon-paw {
+      display: inline-flex;
+      align-items: center;
+      filter: drop-shadow(0 2px 0 rgba(130, 44, 38, 0.55));
+    }
+
+    .hero-subtitle {
+      margin: 16px auto 12px;
+      font-family: 'Fredoka', 'Nunito', sans-serif;
+      font-size: clamp(1rem, 2.7vw, 1.28rem);
+      font-weight: 600;
+      color: var(--teal);
+      letter-spacing: 0.01em;
+    }
+
+    .price-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(180deg, #fae096 0%, #e7ba53 100%);
+      color: #203744;
+      border: 2.5px solid #a97a19;
+      border-radius: 999px;
+      padding: 7px 22px;
+      font-family: 'Fredoka', 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: clamp(0.95rem, 2.5vw, 1.16rem);
+      letter-spacing: 0.02em;
+      box-shadow: 0 5px 12px rgba(169, 122, 25, 0.22), inset 0 2px 0 rgba(255, 255, 255, 0.55);
+    }
+
+    .section-ribbon {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(180deg, #fcf1d4 0%, #f1daa0 100%);
+      border: 2px solid #c99d3b;
+      color: var(--teal);
+      font-family: 'Fredoka', 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 0.96rem;
+      letter-spacing: 0.02em;
+      padding: 5px 20px;
+      border-radius: 999px;
+      box-shadow: 0 3px 8px rgba(169, 122, 25, 0.14);
+    }
+
+    /* === MÉTRICAS === */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin: 14px 0 16px;
+    }
+
+    .stats.cols-5 {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+
+    .stat {
+      background: var(--card);
+      border: 2px solid var(--line-soft);
+      border-radius: var(--radius);
+      padding: 11px 8px;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(35, 75, 94, 0.05);
+    }
+
+    .stat-num {
+      display: block;
+      font-family: 'Fredoka', 'Nunito', sans-serif;
+      font-size: 1.42rem;
+      font-weight: 700;
+      color: var(--teal);
+      line-height: 1.15;
+    }
+
+    .stat.ok .stat-num { color: var(--ok-ink); }
+    .stat.coral .stat-num { color: var(--coral-dark); }
+    .stat.gold .stat-num { color: var(--gold-dark); }
+
+    .stat-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    /* === PESTAÑAS === */
+    .tabs {
+      display: flex;
+      gap: 7px;
+      background: var(--card);
+      border: 2px solid var(--line);
+      border-radius: 999px;
+      padding: 5px;
+      margin-bottom: 16px;
+      position: sticky;
+      top: 8px;
+      z-index: 30;
+      box-shadow: 0 6px 18px rgba(35, 75, 94, 0.09);
+    }
+
+    .tab-btn {
+      flex: 1;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-family: 'Fredoka', 'Nunito', sans-serif;
+      font-weight: 600;
+      font-size: 0.96rem;
+      padding: 9px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.16s, color 0.16s, box-shadow 0.16s;
+    }
+
+    .tab-btn.active {
+      background: var(--teal);
+      color: #fff;
+      box-shadow: 0 4px 10px rgba(35, 75, 94, 0.24);
+    }
+
+    .tab-btn.live-tab.active {
+      background: linear-gradient(135deg, var(--coral) 0%, #c85249 100%);
+      box-shadow: 0 4px 12px rgba(201, 93, 77, 0.28);
+    }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .card {
+      background: var(--card);
+      border: 2px solid var(--line);
+      border-radius: 20px;
+      padding: 18px 18px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 15px;
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      margin: 0;
+      font-family: 'Fredoka', 'Nunito', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--teal);
+    }
+
+    .card-sub {
+      margin: 2px 0 0;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    /* === CONTROLES, FILTROS Y CUADRÍCULA 1–200 === */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .search-input {
+      flex: 1 1 220px;
+      padding: 10px 14px;
+      border: 2px solid var(--line-soft);
+      border-radius: 12px;
+      background: #fff;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.94rem;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px rgba(35, 75, 94, 0.12);
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip {
+      border: 1.5px solid var(--line);
+      background: #fff;
+      color: var(--teal);
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 6px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .chip.active {
+      background: var(--coral);
+      border-color: var(--coral-dark);
+      color: #fff;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.81rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 12px;
+      align-items: center;
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 13px;
+      height: 13px;
+      border-radius: 4px;
+      margin-right: 5px;
+      vertical-align: -2px;
+    }
+
+    .dot-free { background: var(--ok-bg); border: 1.5px solid var(--ok-border); }
+    .dot-sold { background: var(--teal); }
+    .dot-won { background: var(--coral); }
+    .dot-hl { background: var(--gold); border: 1.5px solid var(--gold-dark); }
+
+    .grid-frame {
+      background: #fff;
+      border: 2px solid var(--teal);
+      border-radius: 14px;
+      padding: 10px;
+      box-shadow: inset 0 2px 6px rgba(35, 75, 94, 0.05);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(10, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .cell {
+      position: relative;
+      border: 1.5px solid var(--ok-border);
+      background: var(--ok-bg);
+      color: var(--ok-ink);
+      border-radius: 9px;
+      padding: 9px 2px;
+      font-family: 'Fredoka', 'Nunito', sans-serif;
+      font-weight: 600;
+      font-size: 0.96rem;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.09s, box-shadow 0.12s;
+      user-select: none;
+    }
+
+    .cell:hover { transform: translateY(-1.5px); }
+
+    .cell.sold {
+      background: var(--teal);
+      border-color: var(--teal-dark);
+      color: #fff;
+    }
+
+    .cell.won {
+      background: var(--coral);
+      border-color: var(--coral-dark);
+      color: #fff;
+    }
+
+    .cell.won::after {
+      content: "★";
+      position: absolute;
+      top: 1px;
+      right: 3px;
+      font-size: 0.62rem;
+      color: #ffe89e;
+    }
+
+    .cell.hl {
+      background: var(--gold-bright);
+      border-color: var(--gold-dark);
+      color: #1c2c35;
+      box-shadow: 0 0 0 2px #fff, 0 0 0 4.5px var(--gold-dark);
+      z-index: 2;
+    }
+
+    .cell.hl.won::after { color: #8a2921; }
+
+    /* === DETALLE DE SELECCIÓN === */
+    .detail-box {
+      display: none;
+      background: var(--teal-soft);
+      border: 2px solid #b5cdd9;
+      border-radius: 15px;
+      padding: 13px 15px;
+      margin-bottom: 13px;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .detail-box.show { display: flex; }
+    .detail-box.free { background: var(--ok-bg); border-color: var(--ok-border); }
+    .detail-box.won { background: var(--coral-soft); border-color: #eab9b3; }
+
+    .detail-title {
+      margin: 0 0 2px;
+      font-family: 'Fredoka', 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 1.02rem;
+    }
+
+    .detail-sub {
+      margin: 0;
+      font-size: 0.87rem;
+      font-weight: 600;
+    }
+
+    .mini-nums {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 8px;
+    }
+
+    .mini-num {
+      border: 1px solid #c0d4de;
+      background: #fff;
+      color: var(--teal);
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .mini-num.current {
+      background: var(--gold);
+      border-color: var(--gold-dark);
+      color: #1c2c35;
+    }
+
+    /* === PREMIOS EN CÍRCULOS (ESTILO AFICHE 2) === */
+    .prizes-showcase {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px 18px;
+      padding: 8px 4px 6px;
+    }
+
+    .prize-medallion {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      background: #fffdf9;
+      border: 2px dashed var(--line);
+      border-radius: 22px;
+      padding: 16px 14px 14px;
+      transition: transform 0.14s, border-color 0.15s;
+    }
+
+    .prize-medallion:hover { transform: translateY(-2px); }
+
+    .prize-medallion.won {
+      background: linear-gradient(180deg, #fffdf5 0%, var(--gold-soft) 100%);
+      border: 2.5px solid var(--gold);
+      box-shadow: 0 8px 20px rgba(217, 158, 48, 0.18);
+    }
+
+    .prize-circle {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      background: #fff;
+      border: 6px solid var(--ring-color, var(--coral));
+      display: grid;
+      place-items: center;
+      box-shadow: 0 6px 16px rgba(35, 75, 94, 0.12), inset 0 3px 8px rgba(0, 0, 0, 0.04);
+      margin-bottom: -14px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .prize-ribbon-label {
+      position: relative;
+      z-index: 3;
+      background: linear-gradient(180deg, #fff5d8 0%, #f1d99d 100%);
+      border: 2px solid #c99d3b;
+      color: var(--teal);
+      font-family: 'Fredoka', 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 0.94rem;
+      padding: 5px 16px;
+      border-radius: 999px;
+      box-shadow: 0 3px 8px rgba(169, 122, 25, 0.18);
+      max-width: 100%;
+    }
+
+    .prize-status-badge {
+      margin-top: 10px;
+      width: 100%;
+      padding: 7px 12px;
+      border-radius: 12px;
+      background: #f3ece0;
+      color: var(--muted);
+      font-weight: 800;
+      font-size: 0.85rem;
+    }
+
+    .prize-medallion.won .prize-status-badge {
+      background: var(--teal);
+      color: #fff3c7;
+      border: 1.5px solid #183543;
+    }
+
+    /* === PIE ESTILO AFICHE === */
+    .poster-footer {
+      margin-top: 22px;
+      background: var(--teal);
+      color: #fff;
+      border-radius: 20px;
+      padding: 18px 18px 16px;
+      text-align: center;
+      box-shadow: 0 10px 24px rgba(35, 75, 94, 0.18);
+      border: 2px solid var(--teal-dark);
+    }
+
+    .footer-title {
+      margin: 0 0 10px;
+      font-family: 'Fredoka', 'Nunito', sans-serif;
+      font-size: 0.96rem;
+      letter-spacing: 0.05em;
+      color: #f6e2ab;
+      text-transform: uppercase;
+    }
+
+    .footer-contacts {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .footer-contacts a {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1.5px solid rgba(255, 255, 255, 0.24);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.92rem;
+      padding: 7px 15px;
+      border-radius: 999px;
+      text-decoration: none;
+      transition: background 0.15s;
+    }
+
+    .footer-contacts a:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .footer-thanks {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #fae8ba;
+      margin: 6px 0 4px;
+    }
+
+    .footer-meta {
+      font-size: 0.78rem;
+      color: #c7d9e2;
+      margin-top: 6px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1.5px solid transparent;
+      border-radius: 11px;
+      padding: 9px 14px;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.86rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.14s, transform 0.08s, opacity 0.14s;
+      white-space: nowrap;
+    }
+
+    .btn:active:not(:disabled) { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-sm { padding: 6px 12px; font-size: 0.8rem; border-radius: 9px; }
+    .btn-primary { background: var(--teal); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--teal-dark); }
+    .btn-coral { background: var(--coral); color: #fff; }
+    .btn-coral:hover:not(:disabled) { background: var(--coral-dark); }
+    .btn-gold { background: linear-gradient(180deg, #fae096 0%, var(--gold) 100%); color: #1d2d36; border-color: #b78721; }
+    .btn-gold:hover:not(:disabled) { filter: brightness(0.97); }
+    .btn-wa { background: #1e9e54; color: #fff; }
+    .btn-soft { background: var(--teal-soft); color: var(--teal); border-color: #bfd4df; }
+    .btn-outline { background: #fff; color: var(--teal); border-color: var(--line); }
+    .btn-danger-outline { background: #fff; color: var(--coral-dark); border-color: #ebc0ba; }
+    .btn-danger-outline:hover:not(:disabled) { background: var(--coral-soft); }
+    .btn-footer { background: rgba(255,255,255,0.16); color: #fff; border-color: rgba(255,255,255,0.3); }
+
+    .state-msg {
+      text-align: center;
+      padding: 28px 12px;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.94rem;
+    }
+
+    .error-box {
+      background: var(--coral-soft);
+      color: #8b2820;
+      border: 2px solid #eab9b3;
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+      font-weight: 700;
+    }
+
+    @media (max-width: 720px) {
+      .stats.cols-5 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .ribbon-tail { display: none; }
+      .ribbon-banner { padding: 10px 18px; gap: 8px; }
+    }
+
+    @media (max-width: 580px) {
+      body { padding: 10px 9px 40px; }
+      .stats, .stats.cols-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+      .cell { padding: 11px 2px; font-size: 0.98rem; }
+      .prizes-showcase { grid-template-columns: 1fr; gap: 16px; }
+      .tab-btn { font-size: 0.82rem; padding: 8px 5px; }
+      .card { padding: 14px 12px 16px; }
+    }
+
+    .buyers-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .buyer-card {
+      border: 2px solid var(--line-soft);
+      background: #fff;
+      border-radius: 15px;
+      padding: 13px 15px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .buyer-name {
+      font-family: 'Fredoka', 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 1.04rem;
+      color: var(--teal);
+      margin: 0 0 2px;
+    }
+
+    .buyer-meta {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .buyer-nums {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 8px;
+    }
+
+    .buyer-chip {
+      background: var(--teal-soft);
+      color: var(--teal);
+      font-weight: 800;
+      font-size: 0.8rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid #c5d7e0;
+    }
+
+    .buyer-chip.won {
+      background: var(--coral-soft);
+      color: var(--coral-dark);
+      border-color: #eab9b3;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="poster-hero">
+      <div class="ribbon-title-wrap">
+        <div class="ribbon-tail left" aria-hidden="true"></div>
+        <div class="ribbon-banner">
+          <span class="ribbon-paw"><svg viewBox="0 0 24 24" width="30" height="30" fill="#fff0bf" aria-hidden="true">
+  <circle cx="6.8" cy="9.2" r="2.1"/>
+  <circle cx="10.7" cy="5.7" r="2.1"/>
+  <circle cx="15.3" cy="6.4" r="2"/>
+  <circle cx="18.3" cy="10.3" r="1.9"/>
+  <path d="M12.2 11.2c-3 0-5.5 2.1-5.5 4.5 0 1.8 1.3 3 3.2 3 1 0 1.6-.4 2.3-.4s1.4.4 2.4.4c1.8 0 3.1-1.2 3.1-3 0-2.4-2.5-4.5-5.5-4.5z"/>
+</svg></span>
+          <h1>RIFA PARA MILO</h1>
+          <span class="ribbon-paw"><svg viewBox="0 0 24 24" width="30" height="30" fill="#fff0bf" aria-hidden="true">
+  <circle cx="6.8" cy="9.2" r="2.1"/>
+  <circle cx="10.7" cy="5.7" r="2.1"/>
+  <circle cx="15.3" cy="6.4" r="2"/>
+  <circle cx="18.3" cy="10.3" r="1.9"/>
+  <path d="M12.2 11.2c-3 0-5.5 2.1-5.5 4.5 0 1.8 1.3 3 3.2 3 1 0 1.6-.4 2.3-.4s1.4.4 2.4.4c1.8 0 3.1-1.2 3.1-3 0-2.4-2.5-4.5-5.5-4.5z"/>
+</svg></span>
+        </div>
+        <div class="ribbon-tail right" aria-hidden="true"></div>
+      </div>
+      <p class="hero-subtitle">Ayúdanos a costear su tratamiento veterinario</p>
+      <div class="price-pill">
+        <svg viewBox="0 0 28 20" width="22" height="16" fill="#e06f66" aria-hidden="true">
+  <path d="M2 2h24v5a3 3 0 0 0 0 6v5H2v-5a3 3 0 0 0 0-6V2z" stroke="#8f3c35" stroke-width="1.4" stroke-linejoin="round"/>
+  <line x1="9" y1="4.5" x2="9" y2="15.5" stroke="#fff4d6" stroke-width="1.3" stroke-dasharray="2 2"/>
+</svg>
+        <span>VALOR: $1.000 POR NÚMERO</span>
+        <svg viewBox="0 0 28 20" width="22" height="16" fill="#e06f66" aria-hidden="true">
+  <path d="M2 2h24v5a3 3 0 0 0 0 6v5H2v-5a3 3 0 0 0 0-6V2z" stroke="#8f3c35" stroke-width="1.4" stroke-linejoin="round"/>
+  <line x1="9" y1="4.5" x2="9" y2="15.5" stroke="#fff4d6" stroke-width="1.3" stroke-dasharray="2 2"/>
+</svg>
+      </div>
+    </header>
+
+    <section class="stats" aria-label="Resumen de la rifa">
+      <div class="stat ok">
+        <span class="stat-num" id="statFree">—</span>
+        <span class="stat-label">Disponibles</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num" id="statSold">—</span>
+        <span class="stat-label">Comprados</span>
+      </div>
+      <div class="stat coral">
+        <span class="stat-num" id="statWon">—</span>
+        <span class="stat-label">Premios sorteados</span>
+      </div>
+      <div class="stat gold">
+        <span class="stat-num">$1.000</span>
+        <span class="stat-label">Por número</span>
+      </div>
+    </section>
+
+    <nav class="tabs" aria-label="Secciones">
+      <button type="button" class="tab-btn active" data-tab="numeros">Números (1–200)</button>
+      <button type="button" class="tab-btn" data-tab="participantes">Participantes</button>
+      <button type="button" class="tab-btn live-tab" data-tab="premios">Premios (8)</button>
+    </nav>
+
+    <div id="loadingState" class="card">
+      <div class="state-msg">Cargando números y premios actualizados desde Google Sheets…</div>
+    </div>
+
+    <div id="errorState" class="card" style="display:none;">
+      <div class="error-box" id="errorMsg"></div>
+    </div>
+
+    <!-- Pestaña 1: Cuadrícula 1–200 -->
+    <section id="panel-numeros" class="panel">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Elige tu número (1 al 200)</h2>
+            <p class="card-sub">Toca cualquier número para ver si está disponible o a quién pertenece.</p>
+          </div>
+          <span class="section-ribbon">Solo lectura en vivo</span>
+        </div>
+
+        <div class="controls">
+          <input
+            type="search"
+            id="searchGrid"
+            class="search-input"
+            placeholder="Buscar por nombre o número (ej. 14, Milla)…"
+            autocomplete="off"
+          >
+          <div class="chips" role="group" aria-label="Filtrar números">
+            <button type="button" class="chip active" data-filter="todos">Todos</button>
+            <button type="button" class="chip" data-filter="disponibles">Disponibles</button>
+            <button type="button" class="chip" data-filter="comprados">Comprados</button>
+            <button type="button" class="chip" data-filter="premiados">Premiados</button>
+          </div>
+        </div>
+
+        <div class="legend">
+          <span><span class="legend-dot dot-free"></span>Disponible</span>
+          <span><span class="legend-dot dot-sold"></span>Comprado</span>
+          <span><span class="legend-dot dot-won"></span>Ganador</span>
+          <span><span class="legend-dot dot-hl"></span>Seleccionado</span>
+        </div>
+
+        <div id="detailBox" class="detail-box"></div>
+        <div class="grid-frame">
+          <div id="grid" class="grid"></div>
+        </div>
+        <div id="gridEmpty" class="state-msg" style="display:none;">
+          No hay números que coincidan con tu búsqueda o filtro.
+        </div>
+      </div>
+    </section>
+
+    <!-- Pestaña 2: Participantes -->
+    <section id="panel-participantes" class="panel">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Lista de participantes</h2>
+            <p class="card-sub">Consulta rápidamente todos los números asociados a cada persona.</p>
+          </div>
+        </div>
+        <div class="controls">
+          <input
+            type="search"
+            id="searchBuyers"
+            class="search-input"
+            placeholder="Buscar participante o número…"
+            autocomplete="off"
+          >
+        </div>
+        <div id="buyersList" class="buyers-list"></div>
+        <div id="buyersEmpty" class="state-msg" style="display:none;">
+          Aún no hay coincidencias para mostrar.
+        </div>
+      </div>
+    </section>
+
+    <!-- Pestaña 3: Premios en círculos -->
+    <section id="panel-premios" class="panel">
+      <div class="card">
+        <div style="text-align:center; margin-bottom:14px;">
+          <span class="section-ribbon">✨ ¡CONOCE NUESTROS 8 PREMIOS! ✨</span>
+        </div>
+        <div id="prizesGrid" class="prizes-showcase"></div>
+      </div>
+    </section>
+
+    <footer class="poster-footer">
+      <p class="footer-title">Para comprar números / participar:</p>
+      <div class="footer-contacts">
+        <a href="https://wa.me/56930088925" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
+  <circle cx="12" cy="12" r="11" fill="#25d366"/>
+  <path d="M16.9 14.3c-.2-.1-1.3-.6-1.5-.7-.2-.1-.4-.1-.5.1-.1.2-.6.7-.7.9-.1.1-.3.2-.5.1-.2-.1-.9-.3-1.8-1.1-.7-.6-1.1-1.3-1.2-1.5-.1-.2 0-.3.1-.5l.4-.4c.1-.1.1-.2.2-.4.1-.1 0-.3 0-.4-.1-.1-.5-1.3-.7-1.7-.2-.4-.4-.4-.5-.4h-.4c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 1.9 0 1.1.8 2.2.9 2.3.1.2 1.6 2.5 3.9 3.4 2.3.9 2.3.6 2.7.6.4 0 1.3-.5 1.5-1 .2-.5.2-.9.1-1-.1-.1-.2-.2-.5-.3z" fill="#fff"/>
+</svg>
+          <span>WhatsApp: +569 3008 8925</span>
+        </a>
+        <a href="https://instagram.com/aka.kashiii" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="igGradMilo" x1="0" y1="24" x2="24" y2="0">
+      <stop offset="0%" stop-color="#feda75"/>
+      <stop offset="30%" stop-color="#fa7e1e"/>
+      <stop offset="60%" stop-color="#d62976"/>
+      <stop offset="100%" stop-color="#4f5bd5"/>
+    </linearGradient>
+  </defs>
+  <rect x="1.5" y="1.5" width="21" height="21" rx="6" fill="url(#igGradMilo)"/>
+  <rect x="5.5" y="5.5" width="13" height="13" rx="3.8" stroke="#fff" stroke-width="1.8"/>
+  <circle cx="12" cy="12" r="3.1" stroke="#fff" stroke-width="1.8"/>
+  <circle cx="16.1" cy="7.9" r="1" fill="#fff"/>
+</svg>
+          <span>Instagram: @aka.kashiii</span>
+        </a>
+      </div>
+      <div class="footer-thanks">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="#fae096" aria-hidden="true">
+  <circle cx="6.8" cy="9.2" r="2.1"/>
+  <circle cx="10.7" cy="5.7" r="2.1"/>
+  <circle cx="15.3" cy="6.4" r="2"/>
+  <circle cx="18.3" cy="10.3" r="1.9"/>
+  <path d="M12.2 11.2c-3 0-5.5 2.1-5.5 4.5 0 1.8 1.3 3 3.2 3 1 0 1.6-.4 2.3-.4s1.4.4 2.4.4c1.8 0 3.1-1.2 3.1-3 0-2.4-2.5-4.5-5.5-4.5z"/>
+</svg>
+        <span>¡Muchísimas gracias por tu apoyo y solidaridad!</span>
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="#fae096" aria-hidden="true">
+  <circle cx="6.8" cy="9.2" r="2.1"/>
+  <circle cx="10.7" cy="5.7" r="2.1"/>
+  <circle cx="15.3" cy="6.4" r="2"/>
+  <circle cx="18.3" cy="10.3" r="1.9"/>
+  <path d="M12.2 11.2c-3 0-5.5 2.1-5.5 4.5 0 1.8 1.3 3 3.2 3 1 0 1.6-.4 2.3-.4s1.4.4 2.4.4c1.8 0 3.1-1.2 3.1-3 0-2.4-2.5-4.5-5.5-4.5z"/>
+</svg>
+      </div>
+      <div class="footer-meta">
+        <span id="lastUpdate">Vista pública de solo lectura</span>
+        <button class="btn btn-footer btn-sm" id="btnRefresh" type="button">Actualizar datos</button>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ============================================================
+      // PEGA AQUÍ LA URL DE TU APLICACIÓN WEB DE APPS SCRIPT (terminada en /exec)
+      // ============================================================
+      const URL_APPS_SCRIPT = 'https://script.google.com/macros/s/AKfycbw0KeKCImvdU9UlWUHpE6IfMUwR_zemaFwzb7H1ieIwvj9-CYsMaUc2trvz2ZZUsif5ow/exec';
+
+      const WHATSAPP_NUMERO = '56930088925';
+      
+const PRIZE_META = {
+  1: {
+    ring: '#db726a', bg: '#fff4f2',
+    svg: '<svg viewBox="0 0 80 80" width="54" height="54" aria-hidden="true">' +
+      '<path d="M27 25c0-7 26-7 26 0" fill="none" stroke="#9e2a50" stroke-width="4.5" stroke-linecap="round"/>' +
+      '<path d="M12 50c0-20 12-27 28-27s28 7 28 27v7a8 8 0 0 1-8 8H20a8 8 0 0 1-8-8v-7z" fill="#c73566" stroke="#8e1e44" stroke-width="2.5"/>' +
+      '<ellipse cx="40" cy="48" rx="11" ry="8.5" fill="#e25a85" stroke="#8e1e44" stroke-width="2"/>' +
+      '<circle cx="28" cy="36" r="4" fill="#e25a85" stroke="#8e1e44" stroke-width="1.8"/>' +
+      '<circle cx="36" cy="31" r="4" fill="#e25a85" stroke="#8e1e44" stroke-width="1.8"/>' +
+      '<circle cx="44" cy="31" r="4" fill="#e25a85" stroke="#8e1e44" stroke-width="1.8"/>' +
+      '<circle cx="52" cy="36" r="4" fill="#e25a85" stroke="#8e1e44" stroke-width="1.8"/>' +
+      '</svg>'
+  },
+  2: {
+    ring: '#e5be5c', bg: '#fffaf0',
+    svg: '<svg viewBox="0 0 80 80" width="54" height="54" aria-hidden="true">' +
+      '<ellipse cx="40" cy="56" rx="25" ry="9" fill="#eb7328" stroke="#a64711" stroke-width="2.2"/>' +
+      '<ellipse cx="40" cy="44" rx="20" ry="7.5" fill="#f38b3e" stroke="#a64711" stroke-width="2.2"/>' +
+      '<ellipse cx="40" cy="32" rx="15" ry="6" fill="#ffad59" stroke="#a64711" stroke-width="2.2"/>' +
+      '<ellipse cx="40" cy="32" rx="7" ry="2.8" fill="#ffe5bf"/>' +
+      '<circle cx="24" cy="55" r="4.8" fill="#e04646" stroke="#8c1f1f" stroke-width="1.5"/>' +
+      '<circle cx="52" cy="44" r="4.5" fill="#3b90c9" stroke="#1e5378" stroke-width="1.5"/>' +
+      '<circle cx="36" cy="31" r="4" fill="#f7da46" stroke="#998212" stroke-width="1.5"/>' +
+      '</svg>'
+  },
+  3: {
+    ring: '#4b8b8c', bg: '#f1f8f8',
+    svg: '<svg viewBox="0 0 80 80" width="54" height="54" aria-hidden="true">' +
+      '<rect x="14" y="25" width="18" height="39" rx="5" fill="#fff" stroke="#2c5f63" stroke-width="2.2"/>' +
+      '<rect x="19" y="17" width="8" height="8" rx="2" fill="#4b8b8c"/>' +
+      '<rect x="16" y="37" width="14" height="16" rx="2" fill="#d9edf0"/>' +
+      '<rect x="37" y="31" width="16" height="33" rx="4" fill="#f8d26b" stroke="#9e7416" stroke-width="2"/>' +
+      '<rect x="41" y="24" width="8" height="7" rx="2" fill="#d65d4f"/>' +
+      '<rect x="40" y="42" width="10" height="12" rx="2" fill="#fff4d1"/>' +
+      '<rect x="59" y="19" width="7" height="27" rx="3" fill="#4b8b8c" stroke="#234b5e" stroke-width="2"/>' +
+      '<rect x="59" y="46" width="7" height="18" rx="3" fill="#d65d4f" stroke="#8a332a" stroke-width="2"/>' +
+      '<path d="M56 22h3M56 26h3M56 30h3M56 34h3" stroke="#234b5e" stroke-width="2" stroke-linecap="round"/>' +
+      '</svg>'
+  },
+  4: {
+    ring: '#e07d6b', bg: '#fff5f2',
+    svg: '<svg viewBox="0 0 80 80" width="54" height="54" aria-hidden="true">' +
+      '<rect x="15" y="29" width="16" height="35" rx="4" fill="#de7366" stroke="#8f362c" stroke-width="2.2"/>' +
+      '<rect x="19" y="19" width="8" height="10" rx="2" fill="#fff" stroke="#8f362c" stroke-width="1.8"/>' +
+      '<path d="M18 19h14l3 4h-5" fill="none" stroke="#8f362c" stroke-width="2.2" stroke-linecap="round"/>' +
+      '<rect x="17" y="41" width="12" height="12" rx="2" fill="#ffeae5"/>' +
+      '<rect x="36" y="26" width="17" height="38" rx="4.5" fill="#fff" stroke="#31677a" stroke-width="2.2"/>' +
+      '<rect x="40" y="18" width="9" height="8" rx="2" fill="#5da6c4"/>' +
+      '<rect x="38" y="38" width="13" height="14" rx="2" fill="#d9eef5"/>' +
+      '<rect x="58" y="36" width="10" height="28" rx="4" fill="#8dc4da" stroke="#2b6478" stroke-width="2"/>' +
+      '<rect x="60" y="28" width="6" height="8" rx="2" fill="#fff" stroke="#2b6478" stroke-width="1.8"/>' +
+      '</svg>'
+  },
+  5: {
+    ring: '#689f92', bg: '#f1f8f6',
+    svg: '<svg viewBox="0 0 80 80" width="54" height="54" aria-hidden="true">' +
+      '<rect x="13" y="22" width="24" height="34" rx="11" fill="#5ebec4" stroke="#28666b" stroke-width="2.2"/>' +
+      '<circle cx="25" cy="39" r="7" fill="#f38b47" stroke="#a64b17" stroke-width="2"/>' +
+      '<path d="M19 25c0-6 12-6 12 0" fill="none" stroke="#f38b47" stroke-width="4" stroke-linecap="round"/>' +
+      '<circle cx="54" cy="44" r="17" fill="#9bc2d1" stroke="#345c6b" stroke-width="2.2"/>' +
+      '<path d="M46 41c4-6 13-5 13 1s-10 4-9 10c1 4 8 4 11 1" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/>' +
+      '<rect x="44" y="13" width="20" height="12" rx="5" fill="#9ec9e6" stroke="#366280" stroke-width="2"/>' +
+      '<circle cx="50" cy="19" r="1.7" fill="#233c4d"/><circle cx="58" cy="19" r="1.7" fill="#233c4d"/>' +
+      '</svg>'
+  },
+  6: {
+    ring: '#de7579', bg: '#fff3f4',
+    svg: '<svg viewBox="0 0 80 80" width="54" height="54" aria-hidden="true">' +
+      '<path d="M12 41c0-11 9-18 19-18h10c7 0 11 6 11 13s-5 14-14 14h-6c-11 0-20-1-20-9z" fill="#e06f8c" stroke="#92334b" stroke-width="2.2"/>' +
+      '<ellipse cx="23" cy="38" rx="6" ry="5" fill="#fff3f4" stroke="#92334b" stroke-width="2"/>' +
+      '<circle cx="42" cy="36" r="5" fill="#f7a6ba"/>' +
+      '<ellipse cx="56" cy="27" rx="11" ry="8" fill="#89b8cc" stroke="#2d5f73" stroke-width="2"/>' +
+      '<ellipse cx="56" cy="27" rx="5.5" ry="3.8" fill="#fff"/>' +
+      '<path d="M44 57c6-8 20-8 26 0-4 7-22 7-26 0z" fill="none" stroke="#d43f3f" stroke-width="4.2" stroke-linecap="round"/>' +
+      '<circle cx="57" cy="51" r="4.2" fill="#d43f3f" stroke="#fff" stroke-width="1.2"/>' +
+      '</svg>'
+  },
+  7: {
+    ring: '#e8be5e', bg: '#fffaf0',
+    svg: '<svg viewBox="0 0 80 80" width="54" height="54" aria-hidden="true">' +
+      '<ellipse cx="30" cy="40" rx="12" ry="18" fill="#f5de6b" stroke="#9c7e1a" stroke-width="2.2"/>' +
+      '<circle cx="30" cy="20" r="8.5" fill="#f5de6b" stroke="#9c7e1a" stroke-width="2.2"/>' +
+      '<path d="M27 12c2-4 5-4 6 0" fill="#d94a3d"/>' +
+      '<polygon points="30,22 37,24 30,27" fill="#e87a30"/>' +
+      '<circle cx="27" cy="18" r="1.6" fill="#24333d"/>' +
+      '<rect x="24" y="56" width="4" height="10" rx="2" fill="#fff3c9" stroke="#9c7e1a" stroke-width="1.6"/>' +
+      '<rect x="32" y="56" width="4" height="10" rx="2" fill="#fff3c9" stroke="#9c7e1a" stroke-width="1.6"/>' +
+      '<ellipse cx="57" cy="51" rx="15" ry="7" fill="#eeeae0" stroke="#5b6a72" stroke-width="2"/>' +
+      '<path d="M46 50c0-10 22-10 22 0" fill="#897e75" stroke="#47423e" stroke-width="2"/>' +
+      '<circle cx="53" cy="45" r="2.2" fill="#fff" opacity="0.8"/><circle cx="61" cy="46" r="2.2" fill="#fff" opacity="0.8"/>' +
+      '</svg>'
+  },
+  8: {
+    ring: '#5c9b96', bg: '#f1f8f7',
+    svg: '<svg viewBox="0 0 80 80" width="54" height="54" aria-hidden="true">' +
+      '<path d="M43 32l17-12c2-1 4 1 3 3L48 39" fill="#9c897d" stroke="#57473e" stroke-width="2" stroke-linecap="round"/>' +
+      '<ellipse cx="33" cy="43" rx="17" ry="12" transform="rotate(-18 33 43)" fill="#a89487" stroke="#57473e" stroke-width="2.2"/>' +
+      '<path d="M23 35l10 16M30 32l9 16M37 31l7 14" stroke="#6c5a4f" stroke-width="2" stroke-linecap="round"/>' +
+      '<path d="M18 48l-8 7c-2 2 1 5 4 4l9-6" fill="#c2b2a6" stroke="#57473e" stroke-width="2"/>' +
+      '<circle cx="17" cy="49" r="1.5" fill="#24333d"/>' +
+      '<ellipse cx="56" cy="54" rx="14" ry="6.5" fill="#eeeae0" stroke="#5b6a72" stroke-width="2"/>' +
+      '<path d="M46 53c0-9 20-9 20 0" fill="#897e75" stroke="#47423e" stroke-width="2"/>' +
+      '<circle cx="53" cy="49" r="2" fill="#fff" opacity="0.8"/><circle cx="60" cy="49" r="2" fill="#fff" opacity="0.8"/>' +
+      '</svg>'
+  }
+};
+
+
+      const state = {
+        numeros: [],
+        premios: [],
+        buyersMap: {},
+        winnerByNum: {},
+        activeTab: 'numeros',
+        filter: 'todos',
+        selectedNum: null,
+        highlightKey: null,
+        loaded: false
+      };
+
+      function normalizar(texto) {
+        return String(texto || '')
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .toLowerCase()
+          .trim();
+      }
+
+      function escapeHtml(texto) {
+        return String(texto || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function esSinGanador(ganador) {
+        const g = normalizar(ganador);
+        return !g || g === 'sin ganador aun' || g === 'sin ganador' || g === 'pendiente' || g === '-';
+      }
+
+      function onDatosCargados(data) {
+        const btn = document.getElementById('btnRefresh');
+        procesarDatos(data);
+        state.loaded = true;
+        document.getElementById('loadingState').style.display = 'none';
+        document.getElementById('errorState').style.display = 'none';
+        activarTab(state.activeTab);
+        btn.disabled = false;
+        btn.textContent = 'Actualizar datos';
+      }
+
+      function onErrorCarga(msg) {
+        const btn = document.getElementById('btnRefresh');
+        mostrarError(msg || 'No se pudieron leer los datos de Google Sheets.');
+        btn.disabled = false;
+        btn.textContent = 'Reintentar';
+      }
+
+      function cargarDatos() {
+        const btn = document.getElementById('btnRefresh');
+        btn.disabled = true;
+        btn.textContent = 'Actualizando…';
+
+        // Si se abre dentro de Google Apps Script, usa google.script.run
+        if (typeof google !== 'undefined' && google.script && google.script.run) {
+          google.script.run
+            .withSuccessHandler(onDatosCargados)
+            .withFailureHandler(function (err) {
+              onErrorCarga((err && err.message) ? err.message : 'No se pudieron leer los datos de Google Sheets.');
+            })
+            .obtenerDatosRifa();
+          return;
+        }
+
+        // Alojamiento externo (Netlify, GitHub Pages, Cloudflare Pages, etc.)
+        const url = String(URL_APPS_SCRIPT || '').trim();
+        if (!/^https:\/\//.test(url) || url.indexOf('TU_ID_AQUI') !== -1) {
+          onErrorCarga(
+            'Falta configurar URL_APPS_SCRIPT en este archivo index.html. Reemplaza TU_ID_AQUI por tu enlace /exec de Apps Script.'
+          );
+          return;
+        }
+
+        // credentials: 'omit' evita el bug de múltiples cuentas de Google en celulares
+        fetch(url + '?accion=datos&t=' + Date.now(), {
+          method: 'GET',
+          credentials: 'omit',
+          cache: 'no-store'
+        })
+          .then(function (res) {
+            return res.text().then(function (texto) {
+              try {
+                return JSON.parse(texto);
+              } catch (e) {
+                throw new Error(
+                  'Apps Script no devolvió JSON válido. Verifica que la URL termine en /exec y tenga acceso para "Cualquier usuario".'
+                );
+              }
+            });
+          })
+          .then(function (json) {
+            if (!json || !json.ok || !json.data) {
+              throw new Error((json && json.error) ? json.error : 'Respuesta inválida de Google Sheets.');
+            }
+            onDatosCargados(json.data);
+          })
+          .catch(function (err) {
+            onErrorCarga((err && err.message) ? err.message : 'No se pudo conectar con Google Sheets.');
+          });
+      }
+
+      function mostrarError(msg) {
+        document.getElementById('loadingState').style.display = 'none';
+        document.querySelectorAll('section.panel').forEach(function (el) {
+          el.classList.remove('active');
+        });
+        document.getElementById('errorMsg').textContent = 'Error: ' + msg;
+        document.getElementById('errorState').style.display = 'block';
+      }
+
+      function procesarDatos(data) {
+        const porNumero = {};
+        (data.numeros || []).forEach(function (item) {
+          porNumero[Number(item.numero)] = String(item.comprador || '').trim();
+        });
+
+        state.numeros = [];
+        state.buyersMap = {};
+        state.winnerByNum = {};
+
+        for (let i = 1; i <= 200; i++) {
+          const comprador = porNumero[i] || '';
+          state.numeros.push({ numero: i, comprador: comprador });
+          if (comprador) {
+            const key = normalizar(comprador);
+            if (!state.buyersMap[key]) {
+              state.buyersMap[key] = { key: key, nombre: comprador, numeros: [] };
+            }
+            state.buyersMap[key].numeros.push(i);
+          }
+        }
+
+        state.premios = data.premios || [];
+        state.premios.forEach(function (p) {
+          const num = Number(p.numeroGanador);
+          if (!esSinGanador(p.ganador) && Number.isInteger(num) && num >= 1 && num <= 200) {
+            state.winnerByNum[num] = p;
+          }
+        });
+
+        const vendidos = state.numeros.filter(function (n) { return !!n.comprador; }).length;
+        const disponibles = 200 - vendidos;
+        const sorteados = state.premios.filter(function (p) { return !esSinGanador(p.ganador); }).length;
+
+        document.getElementById('statFree').textContent = disponibles;
+        document.getElementById('statSold').textContent = vendidos;
+        document.getElementById('statWon').textContent = sorteados + ' / ' + (state.premios.length || 8);
+
+        if (data.actualizado) {
+          document.getElementById('lastUpdate').textContent =
+            'Actualizado: ' + data.actualizado + ' · Solo lectura';
+        }
+
+        renderDetail();
+        renderGrid();
+        renderBuyers();
+        renderPrizes();
+      }
+
+      function activarTab(tab) {
+        state.activeTab = tab;
+        document.querySelectorAll('.tab-btn').forEach(function (btn) {
+          btn.classList.toggle('active', btn.dataset.tab === tab);
+        });
+        if (!state.loaded) return;
+        document.querySelectorAll('section.panel').forEach(function (sec) {
+          sec.classList.toggle('active', sec.id === 'panel-' + tab);
+        });
+      }
+
+      function renderGrid() {
+        const q = normalizar(document.getElementById('searchGrid').value);
+        const grid = document.getElementById('grid');
+        const empty = document.getElementById('gridEmpty');
+        let html = '';
+        let visibles = 0;
+
+        for (let i = 0; i < state.numeros.length; i++) {
+          const item = state.numeros[i];
+          const vendido = !!item.comprador;
+          const premio = state.winnerByNum[item.numero];
+          const ganado = !!premio;
+
+          if (state.filter === 'disponibles' && vendido) continue;
+          if (state.filter === 'comprados' && !vendido) continue;
+          if (state.filter === 'premiados' && !ganado) continue;
+
+          if (q) {
+            const coincideNum = String(item.numero).indexOf(q) !== -1;
+            const coincideNom = vendido && normalizar(item.comprador).indexOf(q) !== -1;
+            if (!coincideNum && !coincideNom) continue;
+          }
+
+          const key = vendido ? normalizar(item.comprador) : '';
+          const destacado =
+            item.numero === state.selectedNum ||
+            (state.highlightKey && key === state.highlightKey);
+
+          let cls = 'cell';
+          if (ganado) cls += ' won';
+          else if (vendido) cls += ' sold';
+          if (destacado) cls += ' hl';
+
+          const titulo = ganado
+            ? 'N° ' + item.numero + ' — Ganó Premio ' + premio.orden + ' (' + item.comprador + ')'
+            : vendido
+              ? 'N° ' + item.numero + ' — ' + item.comprador
+              : 'N° ' + item.numero + ' — Disponible';
+
+          html += '<button type="button" class="' + cls + '" data-num="' + item.numero + '" title="' +
+            escapeHtml(titulo) + '">' + item.numero + '</button>';
+          visibles++;
+        }
+
+        grid.innerHTML = html;
+        empty.style.display = visibles === 0 ? 'block' : 'none';
+      }
+
+      function renderDetail() {
+        const box = document.getElementById('detailBox');
+        if (state.selectedNum === null && !state.highlightKey) {
+          box.className = 'detail-box';
+          box.innerHTML = '';
+          return;
+        }
+
+        if (state.highlightKey && state.selectedNum === null) {
+          const buyer = state.buyersMap[state.highlightKey];
+          if (!buyer) {
+            state.highlightKey = null;
+            box.className = 'detail-box';
+            box.innerHTML = '';
+            return;
+          }
+          const chips = buyer.numeros.map(function (n) {
+            return '<button type="button" class="mini-num" data-pick="' + n + '">#' + n + '</button>';
+          }).join('');
+          box.className = 'detail-box show';
+          box.innerHTML =
+            '<div>' +
+              '<p class="detail-title">' + escapeHtml(buyer.nombre) + '</p>' +
+              '<p class="detail-sub">Tiene ' + buyer.numeros.length +
+                (buyer.numeros.length === 1 ? ' número:' : ' números:') + '</p>' +
+              '<div class="mini-nums">' + chips + '</div>' +
+            '</div>' +
+            '<button type="button" class="btn btn-outline btn-sm" data-action="clear">Cerrar</button>';
+          return;
+        }
+
+        const item = state.numeros[state.selectedNum - 1];
+        if (!item) return;
+        const premio = state.winnerByNum[item.numero];
+
+        if (!item.comprador) {
+          const msg = encodeURIComponent(
+            'Hola! Quiero comprar el número ' + item.numero + ' de la Rifa para Milo.'
+          );
+          const waUrl = 'https://wa.me/' + WHATSAPP_NUMERO + '?text=' + msg;
+          box.className = 'detail-box show free';
+          box.innerHTML =
+            '<div>' +
+              '<p class="detail-title">Número #' + item.numero + ' — Disponible</p>' +
+              '<p class="detail-sub">Valor: $1.000. Escribe por WhatsApp para reservarlo.</p>' +
+            '</div>' +
+            '<div style="display:flex; gap:8px; flex-wrap:wrap;">' +
+              '<a class="btn btn-wa btn-sm" href="' + waUrl + '" target="_blank" rel="noopener noreferrer">Pedir por WhatsApp</a>' +
+              '<button type="button" class="btn btn-outline btn-sm" data-action="clear">Cerrar</button>' +
+            '</div>';
+        } else {
+          const key = normalizar(item.comprador);
+          const buyer = state.buyersMap[key];
+          const otros = buyer ? buyer.numeros : [item.numero];
+          const chips = otros.map(function (n) {
+            const c = n === item.numero ? 'mini-num current' : 'mini-num';
+            return '<button type="button" class="' + c + '" data-pick="' + n + '">#' + n + '</button>';
+          }).join('');
+
+          box.className = 'detail-box show' + (premio ? ' won' : '');
+          box.innerHTML =
+            '<div>' +
+              '<p class="detail-title">Número #' + item.numero + ' — ' +
+                (premio ? '★ Ganó Premio ' + escapeHtml(premio.orden) : 'Comprado') + '</p>' +
+              '<p class="detail-sub">Pertenece a <strong>' + escapeHtml(item.comprador) + '</strong>' +
+                (premio ? ' · ' + escapeHtml(premio.premio) : '') +
+                ' (' + otros.length + (otros.length === 1 ? ' número' : ' números') + '):</p>' +
+              '<div class="mini-nums">' + chips + '</div>' +
+            '</div>' +
+            '<button type="button" class="btn btn-outline btn-sm" data-action="clear">Cerrar</button>';
+        }
+      }
+
+      function renderBuyers() {
+        const q = normalizar(document.getElementById('searchBuyers').value);
+        const list = document.getElementById('buyersList');
+        const empty = document.getElementById('buyersEmpty');
+
+        const buyers = Object.keys(state.buyersMap)
+          .map(function (k) { return state.buyersMap[k]; })
+          .sort(function (a, b) {
+            return a.nombre.localeCompare(b.nombre, 'es');
+          })
+          .filter(function (b) {
+            if (!q) return true;
+            const matchNom = normalizar(b.nombre).indexOf(q) !== -1;
+            const matchNum = b.numeros.some(function (n) { return String(n).indexOf(q) !== -1; });
+            return matchNom || matchNum;
+          });
+
+        if (!buyers.length) {
+          list.innerHTML = '';
+          empty.style.display = 'block';
+          return;
+        }
+
+        empty.style.display = 'none';
+        list.innerHTML = buyers.map(function (b) {
+          const chips = b.numeros.map(function (n) {
+            const won = !!state.winnerByNum[n];
+            return '<span class="buyer-chip' + (won ? ' won' : '') + '">' + (won ? '★ ' : '') + '#' + n + '</span>';
+          }).join('');
+          return (
+            '<article class="buyer-card">' +
+              '<div>' +
+                '<p class="buyer-name">' + escapeHtml(b.nombre) + '</p>' +
+                '<p class="buyer-meta">' + b.numeros.length +
+                  (b.numeros.length === 1 ? ' número comprado' : ' números comprados') + '</p>' +
+                '<div class="buyer-nums">' + chips + '</div>' +
+              '</div>' +
+              '<button type="button" class="btn btn-soft btn-sm" data-buyer="' + escapeHtml(b.key) + '">' +
+                'Ver en tablero' +
+              '</button>' +
+            '</article>'
+          );
+        }).join('');
+      }
+
+      function renderPrizes() {
+        const grid = document.getElementById('prizesGrid');
+        if (!state.premios.length) {
+          grid.innerHTML = '<div class="state-msg">No hay premios cargados en la pestaña "Premios".</div>';
+          return;
+        }
+
+        grid.innerHTML = state.premios.map(function (p) {
+          const meta = PRIZE_META[Number(p.orden)] || PRIZE_META[((Number(p.orden) - 1) % 8) + 1];
+          const pendiente = esSinGanador(p.ganador);
+          const statusHtml = pendiente
+            ? 'Sin ganador aún'
+            : '★ Ganador/a: ' + escapeHtml(p.ganador) +
+              (p.numeroGanador ? ' · N° ' + escapeHtml(p.numeroGanador) : '');
+
+          return (
+            '<article class="prize-medallion' + (pendiente ? '' : ' won') + '">' +
+              '<div class="prize-circle" style="--ring-color:' + meta.ring + '; background:' + meta.bg + ';">' +
+                meta.svg +
+              '</div>' +
+              '<div class="prize-ribbon-label">' + escapeHtml(p.orden) + '. ' + escapeHtml(p.premio) + '</div>' +
+              '<div class="prize-status-badge">' + statusHtml + '</div>' +
+            '</article>'
+          );
+        }).join('');
+      }
+
+      document.querySelectorAll('.tab-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activarTab(btn.dataset.tab);
+        });
+      });
+
+      document.querySelectorAll('.chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          state.filter = chip.dataset.filter;
+          document.querySelectorAll('.chip').forEach(function (c) {
+            c.classList.toggle('active', c === chip);
+          });
+          renderGrid();
+        });
+      });
+
+      document.getElementById('searchGrid').addEventListener('input', renderGrid);
+      document.getElementById('searchBuyers').addEventListener('input', renderBuyers);
+
+      document.getElementById('grid').addEventListener('click', function (e) {
+        const btn = e.target.closest('[data-num]');
+        if (!btn) return;
+        const num = Number(btn.dataset.num);
+        const item = state.numeros[num - 1];
+        state.selectedNum = num;
+        state.highlightKey = (item && item.comprador) ? normalizar(item.comprador) : null;
+        renderDetail();
+        renderGrid();
+      });
+
+      document.getElementById('detailBox').addEventListener('click', function (e) {
+        const clearBtn = e.target.closest('[data-action="clear"]');
+        if (clearBtn) {
+          state.selectedNum = null;
+          state.highlightKey = null;
+          renderDetail();
+          renderGrid();
+          return;
+        }
+        const pickBtn = e.target.closest('[data-pick]');
+        if (pickBtn) {
+          const num = Number(pickBtn.dataset.pick);
+          const item = state.numeros[num - 1];
+          state.selectedNum = num;
+          state.highlightKey = (item && item.comprador) ? normalizar(item.comprador) : null;
+          renderDetail();
+          renderGrid();
+        }
+      });
+
+      document.getElementById('buyersList').addEventListener('click', function (e) {
+        const btn = e.target.closest('[data-buyer]');
+        if (!btn) return;
+        state.filter = 'todos';
+        document.querySelectorAll('.chip').forEach(function (c) {
+          c.classList.toggle('active', c.dataset.filter === 'todos');
+        });
+        document.getElementById('searchGrid').value = '';
+        state.selectedNum = null;
+        state.highlightKey = btn.dataset.buyer;
+        activarTab('numeros');
+        renderDetail();
+        renderGrid();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      document.getElementById('btnRefresh').addEventListener('click', cargarDatos);
+
+      cargarDatos();
+    })();
+  </script>
+</body>
+</html>
